@@ -1,13 +1,14 @@
----
-alwaysApply: true
-description: 修改或新增 koala-docs 在线文档时使用；约束五语言同步、简体中文母版优先、术语统一与翻译规范
----
+> 本文件由 DeepSeek Harness 自动注入：会话触达 `koala-docs/` 下的文件后，下一次请求即生效。
+> 2026-11-29 由 `.trae/rules/koala-docs规则.md` 迁移而来，原 `.trae/` 已删除；以后只改本文件，不要再新建 `.trae`。
+> 跨仓库通用原则、红线与 skill 索引见工作区根 `AGENTS.md`。
 
 # koala-docs 在线文档规则
 
 > 创建时间：2026-10-03（只读，不随文档更新变动）
 
-本规则约束 `koala-docs` 仓库内所有在线文档的新增与修改。这些文档通过 GitHub + Cloudflare 部署为在线站点，App 内部分页面以 WebView 加载，改动会直接影响线上，必须遵守本规则。
+本规则约束 `koala-docs` 仓库内所有在线文档的新增与修改。这些文档由**本地 VitePress 构建后 rsync 到腾讯云 CVM（nginx）**对外提供，App 内部分页面以 WebView 加载，改动会直接影响线上，必须遵守本规则。
+
+⚠️ `git push` **不会**让线上更新：仓库里没有 GitHub Actions，Cloudflare Pages 也已不是线上入口（2026-11-05 整条切到 CVM）。发布必须走 §9。
 
 ---
 
@@ -56,7 +57,7 @@ description: 修改或新增 koala-docs 在线文档时使用；约束五语言�
 - 统一结构：`docs/v1/<lang>/` 下固定 `faq/`、`guide/`、`help/`、`legal/` 四个子目录，外加 `index.md`；`guide/` 下另有 `images/`。
 - **文件名在五种语言中完全一致**（如 `01-template-bill-import-guide.md`），只有正文内容不同。禁止给不同语言起不同文件名。
 - 文件名使用小写英文 + 连字符，沿用现有编号习惯；`guide/` 下按 `01`–`19` 顺序追加新编号，不插空、不重排存量编号。
-- 在线文档页面不使用 frontmatter，文档标题用一级标题 `#`；本规则文件自身位于 `.trae/rules/`，按规则约定使用 frontmatter，不受此限。
+- 在线文档页面不使用 frontmatter，文档标题用一级标题 `#`；本规则文件自身是 `AGENTS.md`，同样不使用 frontmatter。
 
 ---
 
@@ -64,7 +65,7 @@ description: 修改或新增 koala-docs 在线文档时使用；约束五语言�
 
 新增文档时，除正文外必须同步以下入口，且逐一对应：
 
-- `docs/index.md`（站点根导航页，中文单份）
+- `docs/index.md`（站点**根页 = 五语语言选择页**，5 张卡片分别链到 `/v1/<lang>/`；不再承载中文导航）
 - `docs/v1/index.md`（v1 导航页，中文单份）
 - `docs/v1/<lang>/index.md`（各语言落地页，含分区卡片）
 - `docs/v1/<lang>/guide/index.md`（各语言用户指南列表）
@@ -205,3 +206,44 @@ for l in zh zh-HK en ja ko; do printf '%s: ' "$l"; ls "docs/v1/$l/guide" | grep 
 ## 8. Git 提交
 
 AI 只负责文件内容的新增与修改，**不执行 `git add` / `git commit` / `git push`**。提交由用户自行完成。改动完成后向用户说明改动了哪些文件、涉及哪些语言即可。
+
+---
+
+## 9. 发布（构建 + rsync）
+
+> 线上入口：`https://docs.koalaexpense.com` → A `111.229.252.143`（腾讯云 CVM）→ `nginx` root `/var/www/koala-docs`。
+> 仓库内**没有** GitHub Actions，也没有 wrangler/Cloudflare 配置；`git push` 只更新源码，不更新网站。
+
+### 9.1 发布步骤
+
+```bash
+cd ~/Documents/koala-project/koala-docs
+npm run docs:build
+rsync -avz --delete --exclude '.DS_Store' \
+  -e "ssh -i /Users/ruanwei/Documents/important/koala_ssh_shanghai_2204.pem" \
+  docs/.vitepress/dist/ ubuntu@111.229.252.143:/var/www/koala-docs/
+```
+
+- `docs/.vitepress/dist/` 已被 `.gitignore` 忽略，**不入库**，每次发布现场构建。
+- HTML 缓存 300 秒（`max-age=300`），`/assets/` 是带哈希的长缓存 ⇒ 发布后最多 5 分钟生效。
+- 只改文档内容时也必须**先 build 再 rsync**；只 commit 不发布 = 线上没变。
+
+### 9.2 nginx 必须配合 `cleanUrls`
+
+`docs/.vitepress/config.mts:7` 是 `cleanUrls: true`：磁盘产物是 `v1/ja/guide/09-….html`，对外 URL 不带 `.html`。
+
+```nginx
+location / {
+    try_files $uri $uri.html $uri/ /404.html;   # 缺 $uri.html ⇒ 所有二级页 404
+}
+```
+
+Cloudflare Pages 会自动做这个映射，nginx 不会 —— 换托管方式时这是最容易踩的差异。
+
+### 9.3 回退
+
+DNSPod 删掉 `docs` 的 A 记录、重建 `CNAME → koala-docs.pages.dev`（TTL 600），几分钟内回到 Cloudflare Pages，无需动服务器；服务器侧保留 `/var/www/koala-docs` 不影响回退后访问。
+
+### 9.4 与 App 的关系
+
+`koala/lib/const/koala_config.dart:31` 的 `docsBaseUrl = 'https://docs.koalaexpense.com'` 未变，App 内 WebView 走同一域名 ⇒ 发布方式变更对客户端**无感**，不需要发版配合。

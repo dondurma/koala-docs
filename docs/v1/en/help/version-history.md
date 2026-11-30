@@ -2,6 +2,23 @@
 
 > This page records what’s new in each Koala release and is maintained in reverse chronological order (latest first).
 
+## 2026-11-30 v1.2.2 (41)
+
+### Added
+
+1. You can now write a line (up to 40 characters) with your daily mood, and tap a logged day to read what you wrote; it works when backfilling the last 3 days too.
+2. A new "Export full mood journal" in Statistics (membership): it turns your moods and notes into a PDF book by year and month, with copyable text.
+3. A new entry at the top right of the mood card on Overview opens a "Mood Records" timeline to browse your daily lines month by month.
+4. A new "Statistics period start day" setting (1–28) under Personalization: the custom date range in Statistics now starts on your chosen day, e.g. the 20th to the 19th of the next month.
+5. Transfer records now support long-press multi-select and batch delete; both account balances are corrected, and deletions made offline are pushed once you're back online.
+6. The transfer list now matches the transaction list for selection, bottom actions, and month switching.
+
+### Fixed
+
+1. When a shortcut contains no amount, the app now explains it clearly instead of the confusing "invalid parameter".
+2. Fixed bills and categories occasionally getting stuck and not syncing after switching devices or coming back online.
+3. Minor display fixes for the confirm sheet's trailing label and the mood heatmap cells.
+
 ## 2026-11-23 v1.2.1 (40)
 
 ### Added
