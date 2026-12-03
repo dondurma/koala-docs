@@ -2,6 +2,25 @@
 
 > This page records what’s new in each Koala release and is maintained in reverse chronological order (latest first).
 
+## 2026-12-03 v1.2.3 (42)
+
+### Added
+
+1. Shortcut recording can now pick a ledger first. It's off by default; turn it on in Personalization → Shortcut Recording Settings. It's skipped automatically when you only have one ledger.
+2. A new "Check for Updates" entry in iOS Settings lets you check for a new version manually.
+3. On first install or when creating a ledger, the default currency now follows your app language — for example, Hong Kong Traditional Chinese defaults to HKD.
+4. Changing a ledger's base currency no longer requires membership when you only have one ledger.
+5. The account name field now appears earlier when creating an account, making the form quicker to fill in.
+
+### Fixed
+
+1. Some devices could go a long time without seeing an update prompt; that's fixed.
+2. Switching to Traditional Chinese or Japanese no longer reverts after you restart the app.
+3. The membership "Multi-currency" wording now distinguishes the multi-ledger case to avoid confusion.
+4. Renaming a category now updates bills, search, and charts right away.
+5. Deleting a category still used by bills or scheduled accounting is now blocked with a message, so no uncategorized bills are left behind.
+6. Fixed a case where abnormal category data could interrupt a whole sync.
+
 ## 2026-11-30 v1.2.2 (41)
 
 ### Added
