@@ -1,6 +1,7 @@
-## Important notices will be posted here
+## A friendly note
 
-1. Membership changes, price updates, service notices and other important announcements are posted here from time to time — check back occasionally.
+1. **You can add your own income/expense items.** Many users don't realize the list can be customized. Go to Settings → Manage Items and tap the + button in the top-right corner to add an income or expense item. Once saved, it'll be available to select when you record a bill.
+2. **v1.2.3 is out — we recommend updating.** The latest version lets you pick a ledger first in Shortcut recording, adds Check for Updates to Settings, and fixes an issue where some devices weren't seeing update prompts. Update from the App Store to get the latest version.
 
 ## Having a problem? Contact us first
 
@@ -10,7 +11,8 @@
 ## About the 300-bill limit on the free plan
 
 1. The free plan stores up to 300 bills; open a membership to keep going beyond that.
-2. Membership also includes reimbursement, multiple ledgers, multi-currency, bill filters and more.
-3. We'll keep reviewing this limit as things move on — if it changes, we'll announce it here.
+2. The 300-bill limit is a clearly stated fixed allowance, not a hidden threshold. You can use the free plan up to the limit, and whether to open a membership is entirely up to you.
+3. Membership also includes reimbursement, multiple ledgers, multi-currency, bill filters and more.
+4. We'll keep reviewing this limit as things move on — if it changes, we'll announce it here.
 
-**Last updated**: November 2026
+**Last updated**: December 2026
