@@ -2,6 +2,24 @@
 
 > This page records what’s new in each Koala release and is maintained in reverse chronological order (latest first).
 
+## 2026-12-18 v1.2.4 (44)
+
+### Added
+
+1. On iOS, you can now choose a Light, Dark, or Kraft paper background for each Home Screen widget in the system's widget editing menu. Each widget keeps its own style.
+2. Widgets now always show Total Assets, and the medium widget also shows Assets and Debts. Tap the ledger name on a widget to switch ledgers — the app's current ledger switches with it.
+3. You can now enter both the outgoing and incoming amounts for a cross-currency transfer and record the actual amount exchanged.
+
+### Fixed
+
+1. For cross-currency transfers, the receiving account's fee is now calculated using the exchange rate of that transfer. If the amount after the fee is 0 or less, you'll see a prompt and the save is blocked.
+2. Fixed an issue where switching accounts on a same-currency transfer could overwrite an entered amount, and where repayment prefill could appear on the wrong side.
+3. When membership expires, the account now returns to the free plan. Signing out or switching accounts no longer carries over the previous account's membership status.
+4. Fixed an issue where a temporary membership refresh failure could wrongly downgrade an active member to free.
+5. When a free account imports bills, the 300-bill free limit is now checked against existing bills plus the new batch, with a prompt showing the import count and remaining quota if it would be exceeded.
+6. Widget amounts now show a currency symbol and longer amounts display in full.
+7. Entry Count on the membership benefits page now displays correctly in all five languages.
+
 ## 2026-12-03 v1.2.3 (42)
 
 ### Added
